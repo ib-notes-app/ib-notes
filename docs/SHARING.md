@@ -108,20 +108,24 @@ Open **Review**, choose the time span, then **Share week**, **Share month** or
 **Share year**. Image Card opens first, with the same visual language as session
 cards and statistics for the larger time span.
 
-The headline identifies the most common recorded IB outcome, including ties.
-The card shows outcome frequencies, narrowest/typical/widest IB sizes, returns
-after a recorded break, midpoint returns and closing locations. The breakdown
-compares days within a week, weeks within a month, or months within a year.
-Width bars compare range sizes rather than raw price levels.
+The widest IB can headline the card with its date and its difference from the
+period’s median. On the weekly card, each row shows the day’s IB width,
+recorded outcome, and top saved forecast together. The **Full bar** label gives
+the widest day and its width, or the number of days tied for widest.
 
-Each statistic keeps its own denominator. For example, recorded return days use
-days with a recorded first break; closing locations use known closes. Missing
-outcomes do not count as Neither, and future plans do not count as results.
+Monthly cards compare weeks, and annual cards compare months. Each group shows
+its median IB width, recorded outcome counts, and saved forecast matches when
+available.
 
-When comparable saved IB-lock forecasts exist, the card can show how often the
-recorded result was among their leading outcomes. Ties are identified. This is
-a reviewed count, not a new forecast or a promise of accuracy. Notes remain
-individually selectable, and Short Post and Full Recap remain available.
+**Which edge broke first?** counts the first recorded break. The outcome totals
+count which edges broke during the session, and the closing rows show where the
+session ended. The return section shows how many break days reached the midpoint
+and how many are unknown.
+
+A forecast matches when the recorded outcome is among its most likely picks.
+Weekly rows label tied picks and forecasts saved before IB lock. The match
+count uses only comparable days. You can also select individual notes or use
+**Short Post** or **Full Recap**.
 
 ## Before posting
 

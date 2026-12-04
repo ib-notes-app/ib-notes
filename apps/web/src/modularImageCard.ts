@@ -77,6 +77,14 @@ function measure(module:ImageModule):{height:number;svg:(y:number)=>string;overf
  const section=module.section;
  if(module.id==='recorded-totals'){
   const counters=section.rows.flatMap(row=>row.counters??[]),width=innerWidth/Math.max(1,counters.length);
+  const [counter]=counters;
+  if(counter&&counters.length===1&&!section.layout){
+   const labelX=p.margin+shareTextWidth(String(counter.value),48,true)+26;
+   return {height:84,svg:y=>`<g data-card-metrics="true" data-recorded-counters="true" aria-label="${xml(section.title)}">
+    <rect x="0" y="${y}" width="1080" height="84" fill="${c.pink}"/>
+    <g data-counter="${xml(counter.label)}"><text x="48" y="${y+58}" class="counter-strip-number">${counter.value}</text>
+    <text x="${labelX}" y="${y+54}" class="counter-strip-label">${xml(counter.label.toUpperCase())}</text></g></g>`};
+  }
   return {height:126,svg:y=>`<g data-card-metrics="true" data-recorded-counters="true" aria-label="${xml(section.title)}"><rect x="0" y="${y}" width="1080" height="126" fill="${c.pink}"/>
    <text x="48" y="${y+23}" class="counter-strip-caption">${xml(section.title)}</text>${counters.map((counter,i)=>`<g data-counter="${xml(counter.label)}">${i?`<line x1="${48+i*width-14}" x2="${48+i*width-14}" y1="${y+38}" y2="${y+111}" stroke="${c.ink}" opacity=".2"/>`:''}<text x="${48+i*width}" y="${y+76}" class="counter-strip-number">${counter.value}</text><text x="${48+i*width}" y="${y+108}" class="counter-strip-label">${xml(counter.label.toUpperCase())}</text></g>`).join('')}</g>`};
  }
@@ -123,7 +131,8 @@ export function renderModularImageCard(input:ModularImageInput):ImageCardResult{
  const extra=bannerExtra(input),bannerHeight=bannerBase(input)+extra;
  const footerTop=layout.height-(112+footerLines.length*28),subtitle=lines(input.subtitle,innerWidth-instrumentWidth(input),28);
  const secondaryCode=h?.code&&h.code!==h.value&&h.value!=='No IB break yet'?h.code:undefined;
- const heroSize=h?Math.min(secondaryCode?94:144,(secondaryCode?450:936)/Math.max(1,shareTextWidth(h.value,1,true))):0;
+ const captionedCompact=input.compactHeader&&!!h?.label;
+ const heroSize=h?Math.min(secondaryCode?94:captionedCompact?116:144,(secondaryCode?450:936)/Math.max(1,shareTextWidth(h.value,1,true))):0;
  const inlineX=h?.inlineLabel?p.margin+shareTextWidth(h.value,heroSize,true)+28:0;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${layout.height}" viewBox="0 0 1080 ${layout.height}" data-image-system="modular-v1">
   <defs><linearGradient id="banner-shade"><stop stop-color="#101014" stop-opacity=".15"/><stop offset="1" stop-color="#101014" stop-opacity=".3"/></linearGradient><clipPath id="banner-clip"><rect width="1080" height="${bannerHeight}"/></clipPath></defs>
@@ -144,7 +153,7 @@ export function renderModularImageCard(input:ModularImageInput):ImageCardResult{
   <g data-image-header="true">${text(`IB NOTES / ${input.title.toUpperCase()}`,p.margin,60,'brand')}
   ${input.instrument?`<text x="48" y="121" class="header-instrument" style="font-size:${Math.min(44,400/Math.max(1,shareTextWidth(input.instrument,1,true)))}px">${xml(input.instrument)}</text>`:''}
   ${subtitle.map((s,i)=>text(s,p.margin+instrumentWidth(input),118+i*33,'meta')).join('')}
-  ${h?`<g data-image-hero="true" transform="translate(0 ${extra})"><text x="${p.margin}" y="${secondaryCode?220:h.label?242:264}" class="${h.code===h.value?'hero-number outcome-code':'hero-number'}" style="font-size:${heroSize}px">${xml(h.value)}</text>${h.label?text(h.label,p.margin,276,'hero-label'):''}
+  ${h?`<g data-image-hero="true" transform="translate(0 ${extra})"><text x="${p.margin}" y="${secondaryCode?220:captionedCompact?225:h.label?242:264}" class="${h.code===h.value?'hero-number outcome-code':'hero-number'}" style="font-size:${heroSize}px${captionedCompact?`;fill:${c.pink}`:''}">${xml(h.value)}</text>${h.label?text(h.label,p.margin,276,'hero-label'):''}
    ${h.inlineLabel?`<text x="${inlineX}" y="225" class="hero-label" data-outcome-status="true" style="font-size:${Math.min(32,(p.width-p.margin-inlineX)/Math.max(1,shareTextWidth(h.inlineLabel,1,true)))}px">${xml(h.inlineLabel)}</text>`:''}
    ${secondaryCode?`${text(h.status??'',654,164,'outcome-label')}<text x="654" y="244" class="outcome-code" style="font-size:${Math.min(62,362/Math.max(1,shareTextWidth(secondaryCode,1,true)))}px">${xml(secondaryCode)}</text>`:''}</g>`:''}
   ${input.meta?text(input.meta,p.margin,(h?318:148)+extra,'hero-label'):''}

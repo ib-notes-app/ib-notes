@@ -1,27 +1,27 @@
 {
-  "buildId": "public-blank-20261127T155347883Z",
+  "buildId": "public-blank-20261204T214554403Z",
   "distribution": "public-blank",
-  "status": "See and correct all prices outside a completed range.",
+  "status": "Clearer weekly, monthly and annual review cards.",
   "appUrl": "https://ib-notes-app.github.io/ib-notes/",
   "archive": "downloads/IB-Notes-blank-slate.zip",
-  "archiveBytes": 7843204,
-  "archiveSha256": "9f957cc2d08ba256affb50b364fc7b0436ce64de6e54ca377c760e3c07b5416b",
+  "archiveBytes": 7845640,
+  "archiveSha256": "f1b23f7723f3f2f75f2d77f580938acaec555d97907a98f635bb61b4301a5c6f",
   "bundledMarketHistory": false,
   "bundledJournalRecords": false,
   "bundledExamples": false,
   "automaticNewsLookup": false,
   "historicalForecasts": "Unavailable without suitable user-supplied learning history.",
   "dataStorage": "Local SQLite in the browser; no journal synchronization.",
-  "preparedAt": "2026-11-27",
+  "preparedAt": "2026-12-04",
   "changes": [
-    "The period range editor lists each conflicting price with its date and time and supports inline corrections."
+    "Weekly cards label the widest day and show saved forecasts beside recorded outcomes.",
+    "Monthly and annual cards compare ranges, outcomes and saved forecast matches across their weeks or months.",
+    "Return statistics show how many midpoint results are unknown."
   ],
   "verification": {
     "cleanPublicSourceBuild": "Passed",
-    "focusedPrivateUnitTests": 49,
-    "privateBrowserChecks": 2,
     "physicalPublicOriginInstall": "Pending",
-    "publicPackageBrowserChecks": 1,
+    "publicPackageBrowserChecks": 3,
     "sourceAndDownloadsAudit": "Passed"
   }
 }

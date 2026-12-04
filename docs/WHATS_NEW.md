@@ -1,5 +1,12 @@
 # What's new
 
+## December 4 — Clearer week, month and year image cards
+
+Weekly rows pair the recorded outcome with the saved forecast and its
+probability. The **Full bar** label names the widest day and width. Monthly
+and annual cards show forecast matches by week and month. Return statistics
+show how many midpoint results are unknown. [Review card guide](SHARING.md#share-a-week-month-or-year)
+
 ## November 27 — See which prices block a range
 
 When a recorded price falls outside the range you entered, the period screen
