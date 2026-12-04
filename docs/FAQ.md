@@ -192,7 +192,7 @@ it. Flagged values remain in your journal and calculations.
 ### Is a closed session the same as a finalized journal?
 
 No. The clock can close the session while your journal remains unfinished.
-Open **Review day**, check period and daily highs/lows, add Day Notes and press
+Open **Review → Review day**, check period and daily highs/lows, add Day Notes and press
 **Confirm day** once. The closing price is optional and is never guessed from
 the last CP. Finalized entries use explicit editing safeguards; opening a day
 does not unfinalize it.
@@ -231,11 +231,11 @@ next session's prior-close forecast input. Missing close is not zero and is
 never replaced with the last CP. It does not block saved ranges, recorded
 breaks or level carry-forward. Forecast grading has separate coverage rules.
 
-### Where did the header Home and Close buttons go?
+### How do I get back to Home?
 
-Use the persistent bottom **Home / Levels / Review** tabs. Deeper pages keep
-a named Back button; Close or Cancel dismisses an open popup or form. From
-Day timeline, **Back to Review day** returns to the review that opened it.
+Tap **Home** in the bottom bar on other screens. The four shortcuts on Home
+open Forecast, Structure, Levels, and Review. Use a named **Back** button to
+return to a specific screen. **Close** or **Cancel** dismisses a popup or form.
 
 ## Forecasts and structure
 

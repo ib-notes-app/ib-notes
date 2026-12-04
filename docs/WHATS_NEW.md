@@ -1,5 +1,13 @@
 # What's new
 
+## December 4 — A cleaner Home screen
+
+**Record price** and **Edit price** are easier to tap. The nearby level cards
+keep their spacing as you move between dates, and the four dashboard shortcuts
+have a distinct color. The bottom tabs appear after leaving Home. To check or
+confirm a finished session, open **Review → Review day**.
+[Dashboard guide](READING_THE_DASHBOARD.md)
+
 ## December 4 — Clearer week, month and year image cards
 
 Weekly rows pair the recorded outcome with the saved forecast and its

@@ -13,7 +13,6 @@ import {WorkspaceNoteComposer} from './WorkspaceNoteComposer';
 import {WorkspaceCalendar} from './WorkspaceCalendar';
 import {currentSessionIbCode} from './IbCodeBadge';
 import {workspaceAdjacentDate} from './workspaceModel';
-import {DayReviewButton} from './FinalDayReview';
 import {workspaceEntryTimeFields,workspaceEntryTimeInstant,workspaceEntryClockText,workspaceEntryClockValue,workspaceEntryClockDisplay,workspaceSessionEntryDate} from './workspaceEntryTime';
 import type {WorkspaceRecordControls,WorkspaceRecordSelection} from './WorkspacePeriod';
 import './WorkspaceDashboard.css';
@@ -45,8 +44,8 @@ export function useWorkspaceActivePhase(session:JournalSession|null){
   return phase;
 }
 export function WorkspaceDashboard({session,sessions,levels,hidden,onDate,onUtility,renderReview,renderPeriod,renderPeriodMap,renderShare,renderEvents,
-  onOpen,onLevel,onSave,onUndo,onReviewDay,onReviewWeek,notice,undoAvailable,loading,loadError,savedDates,levelsLoading=false,levelsError=null,periodRequest}:{session:JournalSession;sessions:JournalSession[];levels:SignificantLevel[];
-  onReviewDay?:()=>void;onReviewWeek:(weekStart:string)=>void;
+  onOpen,onLevel,onSave,onUndo,onReviewWeek,notice,undoAvailable,loading,loadError,savedDates,levelsLoading=false,levelsError=null,periodRequest}:{session:JournalSession;sessions:JournalSession[];levels:SignificantLevel[];
+  onReviewWeek:(weekStart:string)=>void;
   periodRequest?:{id:number;journalId:string;date:string;phase:WorkspacePhase}|null;
   levelsLoading?:boolean;levelsError?:string|null;
   hidden:boolean;loading:boolean;loadError:boolean;savedDates:string[];onDate:(date:string)=>void;onUtility:(destination:WorkspaceUtility)=>void;
@@ -82,8 +81,11 @@ export function WorkspaceDashboard({session,sessions,levels,hidden,onDate,onUtil
   const displayPrice=(value:number)=>workspaceFormatPrice(value,session.market.tickSize);
   const row=(item:NonNullable<typeof positioned>['above'][number])=><button type="button" className="workspace-level" key={item.id}
     data-position={item.side} data-ib={item.members.some(level=>level.sessionEdge?.code.startsWith('IB'))} onClick={()=>onLevel(item.members)} aria-label={[item.title,displayPrice(item.low)+(item.high!==item.low?' to '+displayPrice(item.high):''),item.side==='at'?(item.low===item.high?'At price':'Inside zone'):displayPrice(item.distance)+' points '+item.side,levelContractReference(item.members[0]!,session,sessions)?.label,levelContractReference(item.members[0]!,session,sessions)?.relation==='prior'?'Prior contract':null].filter(Boolean).join(', ')}>
-    <span><strong>{item.title}</strong><span>{displayPrice(item.low)}{item.high!==item.low&&`–${displayPrice(item.high)}`}</span><LevelContractBadge level={item.members[0]!} session={session} sessions={sessions} compact/></span>
-    <span className="workspace-level-distance">{item.side==='at'?(item.low===item.high?'At price':'Inside zone'):<><b>{displayPrice(item.distance)} pt</b><span>{item.side}</span></>}</span>
+    <span className="workspace-level-heading"><strong>{item.title}</strong><LevelContractBadge level={item.members[0]!} session={session} sessions={sessions} compact/></span>
+    <span className="workspace-level-quote">
+      <span className="workspace-level-price">{displayPrice(item.low)}{item.high!==item.low&&`–${displayPrice(item.high)}`}</span>
+      <span className="workspace-level-distance">{item.side==='below'?'−':'+'}{displayPrice(item.distance)} pt</span>
+    </span>
   </button>;
   const launch=(destination:WorkspaceDestination)=><button type="button" className={`workspace-launch workspace-launch-${destination}`} disabled={loading||loadError} onClick={()=>onOpen(destination)}>
     <svg viewBox="0 0 24 24" aria-hidden="true">{icons[destination]}</svg><span className="workspace-launch-text"><strong>{destination[0]!.toUpperCase()+destination.slice(1)}</strong><small>{{forecast:'Session estimates',structure:'Conditions & map',levels:'Nearby references',review:'Notes & timeline'}[destination]}</small></span><span aria-hidden="true">›</span></button>;
@@ -144,22 +146,23 @@ export function WorkspaceDashboard({session,sessions,levels,hidden,onDate,onUtil
       const index=workspacePhases.indexOf(phase)+(dx<0?1:-1);if(workspacePhases[index])reviewPhase(workspacePhases[index]);
     }} onPointerCancel={()=>{swipe.current=null;}}>
       <div className="workspace-corners">{launch('forecast')}{launch('structure')}</div>
-      <div hidden={!cp} className="workspace-level-stack workspace-above" role="group" aria-label="Levels above recorded CP">
-        {levelsLoading?<p role="status">Updating nearby levels…</p>:levelsError?<p role="status">{levelsError}</p>:<>{positioned?.above.map(row)}{positioned&&!positioned.above.length&&<p>No saved reference above</p>}</>}
-        <span className="workspace-divider">Above recorded CP</span></div>
-      <div className="workspace-center"><button ref={center} type="button" className="workspace-record" disabled={loading||loadError||clock.unavailable} data-finalized={!!session.close.finishedAt} onClick={()=>{
-        openSheet('price',workspaceDefaultPhase(session,Temporal.Now.instant().toString()));
-      }}><span className="workspace-record-heading"><b className="workspace-record-instrument">{session.instrument}</b><span>{workspacePhaseNames[phase]}{clock.closed&&!session.close.finishedAt&&<em> · Historical entry</em>}</span></span><strong>{clock.unavailable?'No study session':session.close.finishedAt?'Edit price':'Record price'} <span aria-hidden="true">›</span></strong>
-        <small>{loading?'Loading recorded session…':loadError?'Session could not be loaded. Choose its date to retry.':cp?<><b>{displayPrice(cp.price)}{ibCode&&<span className="workspace-record-code">{ibCode.replace(/\+(\d+(?:\.\d+)?)/,(_,n:string)=>`+${Number(n)}`)}</span>}</b><span>Last recorded CP · {stamp(cp.observedAt)}</span></>:<>No recorded CP · Record a price to position levels.</>}</small></button>
-        <EventEntryTag session={session} at={now}/>
-        <div className="workspace-at" role="group" aria-label="Levels at recorded CP">{positioned?.at.map(item=><button type="button" key={item.id} onClick={()=>onLevel(item.members)}>
-          {item.low===item.high?'At price':'Inside zone'} · {item.title}<LevelContractBadge level={item.members[0]!} session={session} sessions={sessions} compact/></button>)}</div>
+      <div className="workspace-price-map">
+        <div hidden={!cp} className="workspace-level-stack workspace-above" role="group" aria-label="Levels above recorded CP">
+          {levelsLoading?<p role="status">Updating nearby levels…</p>:levelsError?<p role="status">{levelsError}</p>:<>{positioned?.above.map(row)}{positioned&&!positioned.above.length&&<p>No saved reference above</p>}</>}
+          <span className="workspace-divider">Above recorded CP</span></div>
+        <div className="workspace-center"><button ref={center} type="button" className="workspace-record" disabled={loading||loadError||clock.unavailable} data-finalized={!!session.close.finishedAt} onClick={()=>{
+          openSheet('price',workspaceDefaultPhase(session,Temporal.Now.instant().toString()));
+        }}><span className="workspace-record-heading"><b className="workspace-record-instrument">{session.instrument}</b><span>{workspacePhaseNames[phase]}{clock.closed&&!session.close.finishedAt&&<em> · Historical entry</em>}</span></span><strong>{clock.unavailable?'No study session':session.close.finishedAt?'Edit price':'Record price'} <span aria-hidden="true">›</span></strong>
+          <small>{loading?'Loading recorded session…':loadError?'Session could not be loaded. Choose its date to retry.':cp?<><b>{displayPrice(cp.price)}{ibCode&&<span className="workspace-record-code">{ibCode.replace(/\+(\d+(?:\.\d+)?)/,(_,n:string)=>`+${Number(n)}`)}</span>}</b><span>Last recorded CP · {stamp(cp.observedAt)}</span></>:<>No recorded CP · Record a price to position levels.</>}</small></button>
+          <EventEntryTag session={session} at={now}/>
+          <div className="workspace-at" role="group" aria-label="Levels at recorded CP">{positioned?.at.map(item=><button type="button" key={item.id} onClick={()=>onLevel(item.members)}>
+            {item.low===item.high?'At price':'Inside zone'} · {item.title}<LevelContractBadge level={item.members[0]!} session={session} sessions={sessions} compact/></button>)}</div>
+        </div>
+        <div hidden={!cp} className="workspace-level-stack workspace-below" role="group" aria-label="Levels below recorded CP"><span className="workspace-divider">Below recorded CP</span>
+          {!cp?<p>Record a price to position nearby levels.</p>:<>{positioned?.below.map(row)}{positioned&&!positioned.below.length&&<p>No saved reference below</p>}</>}</div>
       </div>
-      <div hidden={!cp} className="workspace-level-stack workspace-below" role="group" aria-label="Levels below recorded CP"><span className="workspace-divider">Below recorded CP</span>
-        {!cp?<p>Record a price to position nearby levels.</p>:<>{positioned?.below.map(row)}{positioned&&!positioned.below.length&&<p>No saved reference below</p>}</>}</div>
       <div className="workspace-corners">{launch('levels')}{launch('review')}</div>
     </div>
-{clock.closed&&!clock.unavailable&&onReviewDay&&<DayReviewButton session={session} disabled={loading||loadError} onClick={onReviewDay}/>}
     {calendar&&<WorkspaceCalendar session={session} sessions={sessions} savedDates={savedDates} onSelect={date=>{changeDate(date);closeSheet();}} onClose={closeSheet} onReviewWeek={weekStart=>{
       if(sheetHistory.current){window.addEventListener('popstate',()=>onReviewWeek(weekStart),{once:true});closeSheet();}
       else{setCalendar(false);onReviewWeek(weekStart);}

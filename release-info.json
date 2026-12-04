@@ -1,11 +1,11 @@
 {
-  "buildId": "public-blank-20261204T214554403Z",
+  "buildId": "public-blank-20261204T223822901Z",
   "distribution": "public-blank",
-  "status": "Clearer weekly, monthly and annual review cards.",
+  "status": "Compact, consistent Home layout.",
   "appUrl": "https://ib-notes-app.github.io/ib-notes/",
   "archive": "downloads/IB-Notes-blank-slate.zip",
-  "archiveBytes": 7845640,
-  "archiveSha256": "f1b23f7723f3f2f75f2d77f580938acaec555d97907a98f635bb61b4301a5c6f",
+  "archiveBytes": 7846499,
+  "archiveSha256": "d19d1831561e6a8e5c0572915b100f6c1174f69d582142799a842ac99cfd4ac0",
   "bundledMarketHistory": false,
   "bundledJournalRecords": false,
   "bundledExamples": false,
@@ -14,14 +14,15 @@
   "dataStorage": "Local SQLite in the browser; no journal synchronization.",
   "preparedAt": "2026-12-04",
   "changes": [
-    "Weekly cards label the widest day and show saved forecasts beside recorded outcomes.",
-    "Monthly and annual cards compare ranges, outcomes and saved forecast matches across their weeks or months.",
-    "Return statistics show how many midpoint results are unknown."
+    "Home uses four dashboard shortcuts. The bottom tabs appear on other screens.",
+    "Record price and Edit price have larger tap targets.",
+    "Nearby level cards keep consistent spacing when you change dates.",
+    "Open Review, then Review day, to check or confirm a session."
   ],
   "verification": {
     "cleanPublicSourceBuild": "Passed",
     "physicalPublicOriginInstall": "Pending",
-    "publicPackageBrowserChecks": 3,
+    "publicPackageBrowserChecks": 1,
     "sourceAndDownloadsAudit": "Passed"
   }
 }

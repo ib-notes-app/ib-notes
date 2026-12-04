@@ -6046,7 +6046,7 @@ export function App() {
             openWorkspace(({forecast:'workspace-forecast',structure:'workspace-structure',levels:'level-library',review:'review-menu'} as const)[destination],destination);}}
           onLevel={members=>{setWorkspaceReferences(members);setWorkspaceOrigin('levels');setEntryOrigin('dashboard');setFocusedLevelId(undefined);setFbdHistoryPackId(undefined);setMonthlyLevelFilter(undefined);workspaceNavigation.openLevel('level-library',`journal:${members[0]!.id}`);}}
           onReviewWeek={weekStart=>{setReviewPackFilter(null);setCalendarWeekRequest(previous=>({id:(previous?.id??0)+1,weekStart,journalId:profile.id}));openWorkspace('review-menu','review');}}
-          onReviewDay={()=>openWorkspace('close')} onSave={saveWorkspacePrice} onUndo={()=>void undoWorkspacePrice()} notice={workspaceNotice} undoAvailable={workspaceUndoAvailable}/>
+          onSave={saveWorkspacePrice} onUndo={()=>void undoWorkspacePrice()} notice={workspaceNotice} undoAvailable={workspaceUndoAvailable}/>
         {activePanel!=='dashboard'&&<header className="workspace-destination-toolbar">
           <h2 tabIndex={-1}>{activePanel==='level-library'&&workspaceNavigation.level?'Level details':activePanel==='levels'&&editingSignificantLevelId?'Edit level':activePanel==='event'?(addingHoliday?'Holiday':editingMarketContextId?'Edit news or event':'News or event'):workspaceTitles[activePanel]}</h2>
           {workspaceShowBack&&<div className="workspace-return-actions" role="group" aria-label="Page navigation">
@@ -6650,7 +6650,7 @@ export function App() {
       </div>
 
       </AppErrorBoundary>
-      {session && <nav className="main-navigation" aria-label="Main navigation">
+      {session && (!workspacePreview || activePanel !== "dashboard") && <nav className="main-navigation" aria-label="Main navigation">
         {([{ panel: "dashboard", label: "Home" }, { panel: "level-library", label: "Levels" }, { panel: "review-menu", label: "Review" }] as const).map((item) =>
           <button key={item.panel} type="button" disabled={workspacePreview&&(workspaceDateLoading||workspaceDateError)&&item.panel!=='dashboard'} aria-current={mainDestination === item.panel ? "page" : undefined}
             onClick={() => { if(workspacePreview){if(item.panel==="dashboard")closeWorkspace();else openWorkspace(item.panel,item.panel==="level-library"?"levels":"review");return;} setEntryOrigin("dashboard"); if (item.panel === "level-library") { setFbdHistoryPackId(undefined); setFocusedLevelId(undefined); setMonthlyLevelFilter(undefined); } if (item.panel === "review-menu") resumeReview(); else {setReturnToReview(false);setActivePanel(item.panel);} }}>{item.label}</button>)}

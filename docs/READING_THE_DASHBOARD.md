@@ -17,11 +17,10 @@ the **last recorded current price**, not a live quote. The period buttons
 **ON / 15R / A / B / RTH** give access to period recording and editing; they do
 not manufacture an earlier forecast or an unseen historical price path.
 
-Use the bottom **Home / Levels / Review** tabs for the main destinations. Home
-returns directly to the dashboard, keeping the selected instrument, date and
-viewed phase. A named **Back** button on a deeper page returns to its parent;
-**Close** or **Cancel** dismisses a popup or form. Levels and Review use the
-same underlying content as their corner buttons.
+On Home, use the four dashboard buttons. After you open another screen, the
+bottom **Home / Levels / Review** tabs link to the main destinations. **Home**
+returns to the same instrument and date. A named **Back** button returns to
+the previous screen. **Close** or **Cancel** dismisses a popup or form.
 
 ## Forecast — read the estimate and its target
 

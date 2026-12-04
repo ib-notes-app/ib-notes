@@ -107,7 +107,7 @@ with **Study weekends too** keep their weekend dates available.
 - **Review:** entries, days, weeks and statistics. **Event days** helps find
   sessions with CPI, PPI, FOMC or another event you entered.
 
-After close, use **Review day** on Home or from Review. The RTH panel also has
+After close, use **Review → Review day**. The RTH panel also has
 a centered **Review day** button below its range inputs. The review brings the
 period and daily highs/lows together with
 **Day Notes**. Check them and use **Confirm day**. The closing price is optional;
